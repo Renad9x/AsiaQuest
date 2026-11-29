@@ -3,25 +3,19 @@
 //  Asia
 //
 //  Created by Renad on 12/06/1448 AH.
-//
+//  Favorites
 
 
 import SwiftUI
 
 struct FavoritesView: View {
 
-    // MARK: - Favorites Storage
-
     @AppStorage("favoriteCountries")
     private var favoriteCountries = ""
 
     @State private var searchText = ""
 
-    // MARK: - Start Quest Callback
-
     var onStartQuest: (Country) -> Void = { _ in }
-
-    // MARK: - Favorite Countries
 
     private let favoriteCountryItems = [
         ("bahrain", "Bahrain", "bahrin"),
@@ -37,8 +31,6 @@ struct FavoritesView: View {
         ("vietnam", "Vietnam", "vietnam")
     ]
 
-    // MARK: - Favorite IDs
-
     private var favoriteIDs: Set<String> {
         Set(
             favoriteCountries
@@ -46,8 +38,6 @@ struct FavoritesView: View {
                 .map(String.init)
         )
     }
-
-    // MARK: - Filtered Countries
 
     private var savedCountries: [(String, String, String)] {
         favoriteCountryItems.filter { country in
@@ -59,21 +49,15 @@ struct FavoritesView: View {
         }
     }
 
-    // MARK: - Find Country Model
-
     private func countryModel(for imageName: String) -> Country? {
         countries.first { country in
             country.imageName == imageName
         }
     }
 
-    // MARK: - Body
-
     var body: some View {
 
         VStack(spacing: 0) {
-
-            // Search Bar
 
             HStack {
 
@@ -87,8 +71,6 @@ struct FavoritesView: View {
             .clipShape(Capsule())
             .padding(.horizontal)
             .padding(.top, 12)
-
-            // Favorite Countries
 
             ScrollView {
 
@@ -114,7 +96,6 @@ struct FavoritesView: View {
 
                                 VStack(spacing: 0) {
 
-                                    // Country Image
 
                                     ZStack(alignment: .bottomLeading) {
 
@@ -125,7 +106,6 @@ struct FavoritesView: View {
                                             .frame(maxWidth: .infinity)
                                             .clipped()
 
-                                        // Remove Favorite Button
 
                                         VStack {
 
@@ -151,7 +131,6 @@ struct FavoritesView: View {
                                         .padding(12)
                                     }
 
-                                    // Country Information
 
                                     VStack(alignment: .leading, spacing: 16) {
 
@@ -159,11 +138,9 @@ struct FavoritesView: View {
                                             .font(.title2.bold())
                                             .foregroundColor(.black)
 
-                                        // Action Buttons
 
                                         HStack(spacing: 12) {
 
-                                            // Read More
 
                                             NavigationLink {
                                                 CountryDetailView(
@@ -190,8 +167,6 @@ struct FavoritesView: View {
                                                     .clipShape(Capsule())
                                             }
                                             .buttonStyle(.plain)
-
-                                            // Start Quest
 
                                             Button {
                                                 onStartQuest(selectedCountry)
@@ -232,7 +207,6 @@ struct FavoritesView: View {
         .background(Color("BG"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            // Favorites Header
             ToolbarItem(placement: .topBarLeading) {
                 Text("Favorites")
                     .font(.title2)
@@ -243,8 +217,6 @@ struct FavoritesView: View {
             .sharedBackgroundVisibility(.hidden)
         }
     }
-
-    // MARK: - Remove Favorite
 
     private func removeFavorite(_ id: String) {
 
@@ -257,8 +229,6 @@ struct FavoritesView: View {
     }
 }
 
-// MARK: - Country Favorite Button
-
 struct CountryFavoriteButton: View {
 
     let countryID: String
@@ -266,7 +236,6 @@ struct CountryFavoriteButton: View {
     @AppStorage("favoriteCountries")
     private var favoriteCountries = ""
 
-    // Check Favorite Status
 
     private var isFavorite: Bool {
         favoriteCountries
@@ -275,7 +244,6 @@ struct CountryFavoriteButton: View {
             .contains(countryID)
     }
 
-    // Button
 
     var body: some View {
 
@@ -310,7 +278,6 @@ struct CountryFavoriteButton: View {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     NavigationStack {
