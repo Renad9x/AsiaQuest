@@ -3,13 +3,11 @@
 //  Asia
 //
 //  Created by Renad on 08/06/1448 AH.
-// صفحة الكويست
+//  Quest page 
 
 import SwiftUI
 
 struct QuestView: View {
-
-    // MARK: - Properties
 
     var country: Country? = nil
     var points: Int = 0
@@ -26,8 +24,6 @@ struct QuestView: View {
     var onChooseCountry: () -> Void = {}
 
 
-    // MARK: - User Name
-
     @AppStorage("userName")
     private var userName = ""
 
@@ -38,8 +34,6 @@ struct QuestView: View {
         return name.isEmpty ? "Hi, Explorer!" : "Hi, \(name)!"
     }
 
-
-    // MARK: - Incomplete Quests
 
     private var incompleteCountries: [Country] {
 
@@ -73,8 +67,6 @@ struct QuestView: View {
     }
 
 
-    // MARK: - Main View
-
     var body: some View {
 
         ZStack {
@@ -86,7 +78,6 @@ struct QuestView: View {
 
                 VStack(alignment: .leading, spacing: 18) {
 
-                    // Header
 
                     HStack(spacing: 14) {
 
@@ -105,8 +96,6 @@ struct QuestView: View {
                     Divider()
 
 
-                    // Welcome Message
-
                     Text(greeting)
                         .font(
                             .system(
@@ -117,8 +106,6 @@ struct QuestView: View {
                         )
 
 
-                    // Points Card
-
                     HStack {
 
                         statCard(
@@ -128,8 +115,6 @@ struct QuestView: View {
                         )
                     }
 
-
-                    // Selected Country Quest
 
                     if let country = country {
 
@@ -142,8 +127,6 @@ struct QuestView: View {
                                 )
                             )
 
-
-                        // Country Image
 
                         ZStack(alignment: .bottomLeading) {
 
@@ -194,8 +177,6 @@ struct QuestView: View {
                             RoundedRectangle(cornerRadius: 18)
                         )
 
-
-                        // Progress Card
 
                         VStack(alignment: .leading, spacing: 12) {
 
@@ -261,8 +242,6 @@ struct QuestView: View {
 
                     } else {
 
-                        // No Quest Yet
-
                         Button(action: onChooseCountry) {
                             VStack(spacing: 14) {
 
@@ -301,8 +280,6 @@ struct QuestView: View {
                         .buttonStyle(.plain)
                     }
 
-
-                    // MARK: - Incomplete Quests List
 
                     if !incompleteCountries.isEmpty {
 
@@ -388,8 +365,6 @@ struct QuestView: View {
     }
 
 
-    // MARK: - Red Button
-
     private func redButton(_ title: String) -> some View {
 
         Text(title)
@@ -403,8 +378,6 @@ struct QuestView: View {
             )
     }
 
-
-    // MARK: - Statistics Card
 
     private func statCard(
         title: String,
