@@ -3,12 +3,12 @@
 //  Asia
 //
 //  Created by Renad on 08/06/1448 AH.
-//
+//  Quest Flow
+
+
 import SwiftUI
 
 struct QuestFlowView: View {
-
-    // MARK: - Country
 
     let country: Country
 
@@ -21,8 +21,6 @@ struct QuestFlowView: View {
     var onAutoResumeHandled: () -> Void = {}
 
 
-    // MARK: - Quest States
-
     @State private var selectedQuestions: [QuizQuestion]
     @State private var questionIndex: Int
     @State private var points: Int
@@ -32,16 +30,12 @@ struct QuestFlowView: View {
     @State private var showCompletion = false
 
 
-    // MARK: - App Storage
-
     @AppStorage("totalPoints")
     private var totalPoints = 0
 
     @AppStorage("earnedCountryStamps")
     private var earnedCountryStamps = ""
 
-
-    // MARK: - Initializer
 
     init(
         country: Country,
@@ -83,8 +77,6 @@ struct QuestFlowView: View {
     }
 
 
-    // MARK: - Computed Properties
-
     private var stampName: String {
         "stamp_\(country.imageName)"
     }
@@ -101,8 +93,6 @@ struct QuestFlowView: View {
         questionIndex >= totalQuestions - 1
     }
 
-
-    // MARK: - Body
 
     var body: some View {
 
@@ -172,8 +162,6 @@ struct QuestFlowView: View {
     }
 
 
-    // MARK: - Save Progress
-
     private func saveProgress() {
 
         let progress = QuestProgress(
@@ -195,8 +183,6 @@ struct QuestFlowView: View {
         }
     }
 
-
-    // MARK: - Handle Questions
 
     private func handleNextQuestion(isCorrect: Bool) {
 
@@ -222,8 +208,6 @@ struct QuestFlowView: View {
         }
     }
 
-
-    // MARK: - Save Country Stamp
 
     private func saveCountryStamp() {
 
