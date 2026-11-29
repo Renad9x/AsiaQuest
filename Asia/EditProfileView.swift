@@ -3,29 +3,24 @@
 //  Asia
 //
 //  Created by Renad on 12/06/1448 AH.
-//
-
+//  Edit Profile 
 
 import SwiftUI
 
 struct EditProfileView: View {
 
-    // MARK: - Navigation
     @Environment(\.dismiss) private var dismiss
 
-    // MARK: - Saved Account Data
     @AppStorage("userName") private var userName = ""
     @AppStorage("userAvatar") private var userAvatar = ""
     @AppStorage("userPassport") private var userPassport = ""
     @AppStorage("userPassportName") private var userPassportName = ""
 
-    // MARK: - Editable Information
     @State private var name = ""
     @State private var selectedAvatar = ""
     @State private var selectedPassport = ""
     @State private var passportPage = 0
 
-    // MARK: - Avatar Options
     private let avatars = [
         "avatar_india_female",
         "avatar_india_male",
@@ -35,7 +30,6 @@ struct EditProfileView: View {
         "avatar_vietnam_female"
     ]
 
-    // MARK: - Passport Options
     private let passports = [
         "passport_mini_bahrain",
         "passport_mini_china",
@@ -64,7 +58,6 @@ struct EditProfileView: View {
         "VIETNAM"
     ]
 
-    // MARK: - Passport Pages
     private var passportPageCount: Int {
         max(1, (passports.count + 3) / 4)
     }
@@ -74,7 +67,6 @@ struct EditProfileView: View {
         return Array(passports.indices.dropFirst(startIndex).prefix(4))
     }
 
-    // MARK: - Body
     var body: some View {
         ZStack {
             Color("BG")
@@ -83,7 +75,6 @@ struct EditProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 25) {
 
-                    // MARK: Header
                     VStack(alignment: .leading, spacing: 8) {
 
                         Text("Update your personal information")
@@ -91,7 +82,6 @@ struct EditProfileView: View {
                             .foregroundColor(Color("DarkRed"))
                     }
 
-                    // MARK: Name
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Your Name")
                             .font(.headline)
@@ -102,7 +92,6 @@ struct EditProfileView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
-                    // MARK: Avatar
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Choose Your Avatar")
                             .font(.headline)
@@ -136,7 +125,6 @@ struct EditProfileView: View {
                         }
                     }
 
-                    // MARK: Passport
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Choose Your Passport")
                             .font(.headline)
@@ -181,7 +169,6 @@ struct EditProfileView: View {
                             }
                         }
 
-                        // MARK: Passport Navigation
                         if passportPageCount > 1 {
                             HStack {
                                 Button {
@@ -228,7 +215,6 @@ struct EditProfileView: View {
                         }
                     }
 
-                    // MARK: Save Changes
                     Button {
                         saveChanges()
                     } label: {
@@ -260,7 +246,6 @@ struct EditProfileView: View {
         }
     }
 
-    // MARK: - Load Current Data
     private func loadCurrentData() {
         name = userName
         selectedAvatar = userAvatar
@@ -271,7 +256,6 @@ struct EditProfileView: View {
         }
     }
 
-    // MARK: - Save Changes
     private func saveChanges() {
         userName = name.trimmingCharacters(in: .whitespaces)
         userAvatar = selectedAvatar
