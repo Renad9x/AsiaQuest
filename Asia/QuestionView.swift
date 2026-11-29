@@ -3,7 +3,7 @@
 //  Asia
 //
 //  Created by Renad on 08/06/1448 AH.
-// صفحة الاسلة
+//  Question 
 
 
 
@@ -20,11 +20,7 @@ struct QuestionView: View {
     @State private var selectedAnswer: String? = nil
     @State private var showWrongMessage = false
 
-    // MARK: - Random Answers
-
     @State private var shuffledOptions: [String] = []
-
-    // MARK: - Questions
 
     private var currentQuestion: QuizQuestion? {
 
@@ -36,8 +32,6 @@ struct QuestionView: View {
     }
 
     private let letters = ["A", "B", "C", "D"]
-
-    // MARK: - Body
 
     var body: some View {
 
@@ -51,8 +45,6 @@ struct QuestionView: View {
                 ScrollView(showsIndicators: false) {
 
                     VStack(alignment: .leading, spacing: 20) {
-
-                        // Header
 
                         HStack {
 
@@ -80,15 +72,12 @@ struct QuestionView: View {
                         }
                         .frame(minHeight: 48, alignment: .leading)
                         .padding(.horizontal, 2)
-                        // Progress
 
                         ProgressView(
                             value: Double(questionIndex + 1),
                             total: Double(max(questions.count, 1))
                         )
                         .tint(Color("DarkRed"))
-
-                        // Country Image
 
                         ZStack(alignment: .bottomLeading) {
 
@@ -114,8 +103,6 @@ struct QuestionView: View {
                         .frame(height: 210)
                         .clipShape(RoundedRectangle(cornerRadius: 18))
 
-                        // Question
-
                         VStack(alignment: .leading, spacing: 10) {
 
                             Text("TEST YOUR KNOWLEDGE")
@@ -127,8 +114,6 @@ struct QuestionView: View {
                                 .font(.system(size: 23, weight: .bold))
                                 .foregroundStyle(.primary)
                         }
-
-                        // Answer Options
 
                         VStack(spacing: 12) {
 
@@ -146,7 +131,6 @@ struct QuestionView: View {
                             }
                         }
 
-                        // Wrong Answer Message
 
                         if showWrongMessage {
 
@@ -166,7 +150,6 @@ struct QuestionView: View {
                             )
                         }
 
-                        // Submit Button
 
                         Button {
 
@@ -266,8 +249,6 @@ struct QuestionView: View {
         }
         .buttonStyle(.plain)
     }
-
-    // MARK: - Check Answer
 
     private func checkAnswer() {
 
