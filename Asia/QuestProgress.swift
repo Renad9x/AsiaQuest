@@ -3,12 +3,10 @@
 //  Asia
 //
 //  Created by Renad on 12/06/1448 AH.
-//
+//  Quest Progress
 
 import SwiftUI
 import Combine
-
-// MARK: - Quest Progress Model
 
 struct QuestProgress: Codable {
     var questionTexts: [String]
@@ -39,8 +37,6 @@ struct QuestProgress: Codable {
     }
 }
 
-
-// MARK: - Quest Progress Store
 
 final class QuestProgressStore: ObservableObject {
 
