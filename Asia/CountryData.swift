@@ -3,7 +3,7 @@
 //  Asia
 //
 //  Created by Renad on 07/06/1448 AH.
-// Data 
+//  Local Data 
 
 
 import SwiftUI
