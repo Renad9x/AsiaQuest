@@ -27,27 +27,43 @@ Asia Quest is an interactive cultural exploration app that helps travelers disco
 ### Welcome Screen
 <img width="200" height="250" alt="001-welcome" src="https://github.com/user-attachments/assets/bb8c1e10-1d3b-4384-92e9-d251a6397cdf" />
 
+## 📸 App Preview
+
 ### Create Account
-<img width="1206" height="2622" alt="002-completed-form-name-avatar-passport" src="https://github.com/user-attachments/assets/0fbcf0a2-b919-4d2e-83d8-2ab9c3fbf57d" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0fbcf0a2-b919-4d2e-83d8-2ab9c3fbf57d" width="250" alt="Create Account" />
+</p>
 
 ### Home – Explore Asia Map
-<img width="1206" height="2622" alt="007-home-before-any-quest" src="https://github.com/user-attachments/assets/447ae558-04b8-44e3-9bda-771c075a9f1c" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/447ae558-04b8-44e3-9bda-771c075a9f1c" width="250" alt="Home Map" />
+</p>
 
 ### Country Details
-<img width="1206" height="2622" alt="010-overview-top" src="https://github.com/user-attachments/assets/5cb05433-6974-4789-9227-4f89b030899a" />
-<img width="1206" height="2622" alt="011-overview-content-and-fast-facts" src="https://github.com/user-attachments/assets/cd771795-9c27-4f8e-9c3f-782ee88c0816" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5cb05433-6974-4789-9227-4f89b030899a" width="250" alt="Country Details Overview" />
+  <img src="https://github.com/user-attachments/assets/cd771795-9c27-4f8e-9c3f-782ee88c0816" width="250" alt="Country Details Content" />
+</p>
 
 ### Quest
-<img width="1206" height="2622" alt="016-saudi-quest-start-screen" src="https://github.com/user-attachments/assets/5e2ac028-3cde-4ce1-970d-2195590cb8a8" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5e2ac028-3cde-4ce1-970d-2195590cb8a8" width="250" alt="Quest Start Screen" />
+</p>
 
 ### Quiz Questions
-<img width="1206" height="2622" alt="021-question-2-all-answer-choices" src="https://github.com/user-attachments/assets/3fb81aec-510e-403b-91a4-48105ca5ea2a" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3fb81aec-510e-403b-91a4-48105ca5ea2a" width="250" alt="Quiz Questions" />
+</p>
 
 ### Quest Completed – Earned Stamp
-<img width="1206" height="2622" alt="032-quest-completed-result" src="https://github.com/user-attachments/assets/04019668-3903-44a5-8cd3-d07ae692182f" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/04019668-3903-44a5-8cd3-d07ae692182f" width="250" alt="Quest Completed" />
+</p>
 
 ### Profile
-<img width="1206" height="2622" alt="034-profile-with-saudi-stamp" src="https://github.com/user-attachments/assets/e5645259-3dae-4fc9-9083-97151b994ede" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e5645259-3dae-4fc9-9083-97151b994ede" width="250" alt="Profile" />
+</p>
 
 
 
