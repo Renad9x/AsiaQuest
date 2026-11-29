@@ -33,8 +33,6 @@ Asia Quest is an interactive cultural exploration app that helps travelers disco
   />
 </p>
 
-## 📸 App Preview
-
 ### Create Account
 <p align="center">
   <img src="https://github.com/user-attachments/assets/0fbcf0a2-b919-4d2e-83d8-2ab9c3fbf57d" width="250" alt="Create Account" />
@@ -44,6 +42,14 @@ Asia Quest is an interactive cultural exploration app that helps travelers disco
 <p align="center">
   <img src="https://github.com/user-attachments/assets/447ae558-04b8-44e3-9bda-771c075a9f1c" width="250" alt="Home Map" />
 </p>
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/dc9c9df6-50d0-4e1e-9b4e-b7d872e70718"
+    width="250"
+    alt="Country Preview Sheet"
+  />
+</p>
+
 
 ### Country Details
 <p align="center">
