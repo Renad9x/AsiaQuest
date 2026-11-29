@@ -3,26 +3,23 @@
 //  Asia
 //
 //  Created by Renad on 09/06/1448 AH.
-//
+//  Create Account
 
 import SwiftUI
 
 struct CreateAccountView: View {
 
-    // MARK: - User Information
     @State private var name = ""
     @State private var selectedAvatar = "avatar_india_female"
     @State private var selectedPassportIndex = 0
     @State private var passportPage = 0
 
-    // MARK: - Saved Account Data
     @AppStorage("userName") private var userName = ""
     @AppStorage("userAvatar") private var userAvatar = ""
     @AppStorage("userPassport") private var userPassport = ""
     @AppStorage("userPassportName") private var userPassportName = ""
     @AppStorage("hasJoined") private var hasCreatedAccount = false
 
-    // MARK: - Profile Options
     private var avatars: [AvatarOption] {
         ProfileOptions.avatars
     }
@@ -31,7 +28,6 @@ struct CreateAccountView: View {
         ProfileOptions.passports
     }
 
-    // MARK: - Passport Pages (4 per page)
     private var passportPageCount: Int {
         max(1, (passportOptions.count + 3) / 4)
     }
@@ -47,7 +43,6 @@ struct CreateAccountView: View {
         }) ?? passportOptions[0]
     }
 
-    // MARK: - Body
     var body: some View {
         ZStack {
             Color("BG")
@@ -56,14 +51,12 @@ struct CreateAccountView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
 
-                    // MARK: Header
                     Text("Let's personalize your journey!")
                         .font(.title2)
                         .fontWeight(.bold)
                         .foregroundStyle(Color("DarkRed"))
                         .padding(.top, 8)
 
-                    // MARK: Name Card
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Your Name:", systemImage: "person.crop.square")
                             .font(.headline)
@@ -92,7 +85,6 @@ struct CreateAccountView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Avatar Card
                     VStack(alignment: .leading, spacing: 12) {
                         Label("Choose Your Avatar:", systemImage: "person.circle")
                             .font(.headline)
@@ -158,7 +150,6 @@ struct CreateAccountView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Passport Card
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Choose Your Passport:", systemImage: "book.closed")
                             .font(.headline)
@@ -227,7 +218,6 @@ struct CreateAccountView: View {
                             }
                         }
 
-                        // MARK: Passport Navigation
                         if passportPageCount > 1 {
                             HStack {
                                 Button {
@@ -283,7 +273,6 @@ struct CreateAccountView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Create Account Button
                     Button {
                         saveAccount()
                     } label: {
@@ -318,7 +307,6 @@ struct CreateAccountView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    // MARK: - Save Account
     private func saveAccount() {
         userName = name.trimmingCharacters(in: .whitespaces)
         userAvatar = selectedAvatar
