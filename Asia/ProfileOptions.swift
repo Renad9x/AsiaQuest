@@ -1,31 +1,30 @@
-
 //
-//  EditProfileView.swift
+//  ProfileOptions.swift
 //  Asia
 //
 //  Created by Renad on 12/06/1448 AH.
-//
+//  Profile's Models
 
 import SwiftUI
 
-// MARK: - Avatar Model
+//  Avatar Model
 struct AvatarOption: Identifiable, Equatable {
     let imageName: String
 
     var id: String { imageName }
 }
 
-// MARK: - Passport Model
+// Passport Model
 struct PassportOption: Identifiable, Equatable {
     let id: Int
     let imageName: String
     let displayName: String
 }
 
-// MARK: - Profile Options
+// Profile Options
 enum ProfileOptions {
 
-    // MARK: Avatars
+    // Avatars
     static let avatars: [AvatarOption] = [
         .init(imageName: "avatar_saudi_female"),
         .init(imageName: "avatar_saudi_male"),
@@ -35,7 +34,7 @@ enum ProfileOptions {
         .init(imageName: "avatar_vietnam_female")
     ]
 
-    // MARK: Passports
+    // Passports
     static let passports: [PassportOption] = [
         .init(id: 7, imageName: "passport_mini_saudi", displayName: "SAUDI ARABIA"),
         .init(id: 4, imageName: "passport_mini_kuwait", displayName: "KUWAIT"),
@@ -53,22 +52,18 @@ enum ProfileOptions {
 
 struct ProfileOptionsEditProfileView: View {
 
-    // MARK: - Navigation
     @Environment(\.dismiss) private var dismiss
 
-    // MARK: - Saved Account Data
     @AppStorage("userName") private var userName = ""
     @AppStorage("userAvatar") private var userAvatar = ""
     @AppStorage("userPassport") private var userPassport = ""
     @AppStorage("userPassportName") private var userPassportName = ""
 
-    // MARK: - Editable Information
     @State private var name = ""
     @State private var selectedAvatar = ""
     @State private var selectedPassport = ""
     @State private var passportPage = 0
 
-    // MARK: - Profile Options
     private var avatars: [AvatarOption] {
         ProfileOptions.avatars
     }
@@ -77,7 +72,6 @@ struct ProfileOptionsEditProfileView: View {
         ProfileOptions.passports
     }
 
-    // MARK: - Passport Pages
     private var passportPageCount: Int {
         max(1, (passportOptions.count + 3) / 4)
     }
@@ -87,7 +81,6 @@ struct ProfileOptionsEditProfileView: View {
         return Array(passportOptions.dropFirst(startIndex).prefix(4))
     }
 
-    // MARK: - Body
     var body: some View {
         ZStack {
             Color("BG")
@@ -96,14 +89,12 @@ struct ProfileOptionsEditProfileView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
 
-                    // MARK: Header
                     Text("Update your personal information")
                         .font(.title2)
                         .fontWeight(.bold)
                         .foregroundStyle(Color("DarkRed"))
                         .padding(.top, 8)
 
-                    // MARK: Name Card
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Your Name", systemImage: "person.crop.square")
                             .font(.headline)
@@ -132,7 +123,6 @@ struct ProfileOptionsEditProfileView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Avatar Card
                     VStack(alignment: .leading, spacing: 12) {
                         Label("Choose Your Avatar", systemImage: "person.circle")
                             .font(.headline)
@@ -196,7 +186,6 @@ struct ProfileOptionsEditProfileView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Passport Card
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Choose Your Passport", systemImage: "book.closed")
                             .font(.headline)
@@ -267,7 +256,6 @@ struct ProfileOptionsEditProfileView: View {
                             }
                         }
 
-                        // MARK: Passport Navigation
                         if passportPageCount > 1 {
                             HStack {
                                 Button {
@@ -323,7 +311,6 @@ struct ProfileOptionsEditProfileView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 4)
 
-                    // MARK: Save Changes
                     Button {
                         saveChanges()
                     } label: {
@@ -362,7 +349,6 @@ struct ProfileOptionsEditProfileView: View {
         }
     }
 
-    // MARK: - Load Current Data
     private func loadCurrentData() {
         name = userName
         selectedAvatar = userAvatar
@@ -375,7 +361,6 @@ struct ProfileOptionsEditProfileView: View {
         }
     }
 
-    // MARK: - Save Changes
     private func saveChanges() {
         userName = name.trimmingCharacters(in: .whitespaces)
         userAvatar = selectedAvatar
