@@ -3,7 +3,7 @@
 //  Asia
 //
 //  Created by Renad on 09/06/1448 AH.
-//
+//  Profile 
 
 
 import SwiftUI
@@ -11,18 +11,15 @@ import SwiftUI
 struct ProfileView: View {
     var onStartQuest: (Country) -> Void = { _ in }
 
-    // MARK: - User Information
     @AppStorage("userName") private var userName = ""
     @AppStorage("userAvatar") private var userAvatar = ""
     @AppStorage("userPassport") private var userPassport = ""
 
-    // MARK: - Earned Stamps
     @AppStorage("earnedCountryStamps")
     private var earnedCountryStamps = ""
 
     @State private var stampPage = 0
 
-    // MARK: - Passport Image
     private var widePassport: String {
         userPassport.replacingOccurrences(
             of: "passport_mini_",
@@ -30,14 +27,12 @@ struct ProfileView: View {
         )
     }
 
-    // MARK: - Stamps List
     private var stamps: [String] {
         earnedCountryStamps
             .split(separator: "|")
             .map(String.init)
     }
 
-    // MARK: - Stamp Pages
     private var stampPageCount: Int {
         max(1, (stamps.count + 3) / 4)
     }
@@ -51,7 +46,6 @@ struct ProfileView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
 
-                // MARK: Header
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Passport")
                         .font(.title2)
@@ -61,7 +55,6 @@ struct ProfileView: View {
                 .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 .padding(.horizontal, 2)
 
-                // MARK: Passport
                 GeometryReader { geo in
                     ZStack {
                         Image(widePassport)
@@ -69,7 +62,6 @@ struct ProfileView: View {
                             .scaledToFit()
                             .frame(width: geo.size.width)
 
-                        // User Avatar
                         if !userAvatar.isEmpty {
                             Image(userAvatar)
                                 .resizable()
@@ -82,7 +74,6 @@ struct ProfileView: View {
                                 )
                         }
 
-                        // User Name on Passport
                         Text(userName.isEmpty ? "Explorer" : userName)
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(Color(.colorName))
@@ -111,7 +102,6 @@ struct ProfileView: View {
                 }
                 .aspectRatio(1.75, contentMode: .fit)
 
-                // MARK: Stamps Base
                 VStack(alignment: .leading, spacing: 18) {
 
                     HStack {
@@ -137,7 +127,6 @@ struct ProfileView: View {
                     Divider()
                         .overlay(Color.gray.opacity(0.4))
 
-                    // MARK: Stamps
                     if stamps.isEmpty {
 
                         Text("Complete your country quests to collect stamps!")
@@ -180,7 +169,6 @@ struct ProfileView: View {
                             }
                         }
 
-                        // MARK: Stamp Navigation
                         if stampPageCount > 1 {
                             HStack {
                                 Button {
@@ -235,7 +223,6 @@ struct ProfileView: View {
                         .stroke(Color("S"), lineWidth: 1.5)
                 }
 
-                // MARK: Favorites Button
                 NavigationLink {
                     FavoritesView(onStartQuest: onStartQuest)
                 } label: {
