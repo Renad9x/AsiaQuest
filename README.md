@@ -22,7 +22,7 @@ Asia Quest is an interactive cultural exploration app that helps travelers disco
 ## 📸 App Preview
 
 ### App Icon
-<img width="1024" height="1024" alt="asia_quest_app_icon_cream_rounded" src="https://github.com/user-attachments/assets/849464d3-c8f6-42f6-b41a-4f312e5921f8" />
+<img width="200" height="200" alt="asia_quest_app_icon_cream_rounded" src="https://github.com/user-attachments/assets/849464d3-c8f6-42f6-b41a-4f312e5921f8" />
 
 ### Welcome Screen
 <img width="1206" height="2622" alt="001-welcome" src="https://github.com/user-attachments/assets/bb8c1e10-1d3b-4384-92e9-d251a6397cdf" />
