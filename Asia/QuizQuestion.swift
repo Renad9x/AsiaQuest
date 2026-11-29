@@ -3,10 +3,9 @@
 //  Asia
 //
 //  Created by Renad on 08/06/1448 AH.
-// الاسئلة
-import SwiftUI
+//  Quest Question Models
 
-// MARK: - Question Model
+import SwiftUI
 
 struct QuizQuestion: Identifiable {
     let id = UUID()
@@ -15,11 +14,8 @@ struct QuizQuestion: Identifiable {
     let correctAnswer: String
 }
 
-// MARK: - Question Bank
-
 let questionBank: [String: [QuizQuestion]] = [
 
-    // JAPAN 🇯🇵
     "Japan": [
         QuizQuestion(question: "What is the capital of Japan?", options: ["Tokyo", "Bangkok", "Beijing", "Hanoi"], correctAnswer: "Tokyo"),
         QuizQuestion(question: "Which region is Japan in?", options: ["Eastern Asia", "Southern Asia", "Western Asia", "South-eastern Asia"], correctAnswer: "Eastern Asia"),
@@ -30,7 +26,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which traditional garment is mentioned in Japan’s profile?", options: ["Kimono", "Chut Thai", "Áo dài", "Dishdasha"], correctAnswer: "Kimono")
     ],
 
-    // THAILAND 🇹🇭
     "Thailand": [
         QuizQuestion(question: "What is the capital of Thailand?", options: ["Bangkok", "Tokyo", "Doha", "Muscat"], correctAnswer: "Bangkok"),
         QuizQuestion(question: "Which region is Thailand in?", options: ["South-eastern Asia", "Eastern Asia", "Southern Asia", "Western Asia"], correctAnswer: "South-eastern Asia"),
@@ -41,7 +36,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which traditional clothing style is mentioned for Thailand?", options: ["Chut Thai", "Kimono", "Áo dài", "Abaya"], correctAnswer: "Chut Thai")
     ],
 
-    // CHINA 🇨🇳
     "China": [
         QuizQuestion(question: "What is the capital of China?", options: ["Beijing", "New Delhi", "Kuwait City", "Manama"], correctAnswer: "Beijing"),
         QuizQuestion(question: "Which region is China in?", options: ["Eastern Asia", "Western Asia", "South-eastern Asia", "Southern Asia"], correctAnswer: "Eastern Asia"),
@@ -52,7 +46,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which historical garment is mentioned in China’s profile?", options: ["Hanfu", "Kimono", "Chut Thai", "Sari"], correctAnswer: "Hanfu")
     ],
 
-    // INDIA 🇮🇳
     "India": [
         QuizQuestion(question: "What is the capital of India?", options: ["New Delhi", "Beijing", "Riyadh", "Abu Dhabi"], correctAnswer: "New Delhi"),
         QuizQuestion(question: "Which region is India in?", options: ["Southern Asia", "Eastern Asia", "Western Asia", "South-eastern Asia"], correctAnswer: "Southern Asia"),
@@ -63,7 +56,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which garment is mentioned among the traditional clothing in India?", options: ["Saris", "Kimono", "Chut Thai", "Kumma"], correctAnswer: "Saris")
     ],
 
-    // VIETNAM 🇻🇳
     "Vietnam": [
         QuizQuestion(question: "What is the capital of Vietnam?", options: ["Hanoi", "Bangkok", "Tokyo", "Doha"], correctAnswer: "Hanoi"),
         QuizQuestion(question: "Which region is Vietnam in?", options: ["South-eastern Asia", "Southern Asia", "Eastern Asia", "Western Asia"], correctAnswer: "South-eastern Asia"),
@@ -74,7 +66,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which traditional garment is mentioned in Vietnam’s profile?", options: ["Áo dài", "Kimono", "Sari", "Dishdasha"], correctAnswer: "Áo dài")
     ],
 
-    // SAUDI ARABIA 🇸🇦
     "Saudi Arabia": [
         QuizQuestion(question: "What is the capital of Saudi Arabia?", options: ["Riyadh", "Muscat", "Manama", "Kuwait City"], correctAnswer: "Riyadh"),
         QuizQuestion(question: "Which region is Saudi Arabia in?", options: ["Western Asia", "Eastern Asia", "Southern Asia", "South-eastern Asia"], correctAnswer: "Western Asia"),
@@ -85,7 +76,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Name one familiar traditional garment mentioned for Saudi Arabia.", options: ["Thobe", "Áo dài", "Kimono", "Chut Thai"], correctAnswer: "Thobe")
     ],
 
-    // KUWAIT 🇰🇼
     "Kuwait": [
         QuizQuestion(question: "What is the capital of Kuwait?", options: ["Kuwait City", "Doha", "Abu Dhabi", "Riyadh"], correctAnswer: "Kuwait City"),
         QuizQuestion(question: "Which region is Kuwait in?", options: ["Western Asia", "Eastern Asia", "South-eastern Asia", "Southern Asia"], correctAnswer: "Western Asia"),
@@ -96,7 +86,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Which traditional garment is mentioned for many men in Kuwait?", options: ["Dishdasha", "Kimono", "Sari", "Áo dài"], correctAnswer: "Dishdasha")
     ],
 
-    // UNITED ARAB EMIRATES 🇦🇪
     "United Arab Emirates": [
         QuizQuestion(question: "What is the capital of the United Arab Emirates?", options: ["Abu Dhabi", "Manama", "Muscat", "Hanoi"], correctAnswer: "Abu Dhabi"),
         QuizQuestion(question: "Which region is the United Arab Emirates in?", options: ["Western Asia", "Eastern Asia", "Southern Asia", "South-eastern Asia"], correctAnswer: "Western Asia"),
@@ -107,7 +96,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Name one traditional Emirati garment mentioned in the profile.", options: ["Kandura", "Chut Thai", "Hanfu", "Sari"], correctAnswer: "Kandura")
     ],
 
-    // OMAN 🇴🇲
     "Oman": [
         QuizQuestion(question: "What is Oman’s capital?", options: ["Muscat", "Riyadh", "Tokyo", "Beijing"], correctAnswer: "Muscat"),
         QuizQuestion(question: "Which region is Oman in?", options: ["Western Asia", "Eastern Asia", "Southern Asia", "South-eastern Asia"], correctAnswer: "Western Asia"),
@@ -118,7 +106,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Name one clothing item mentioned as part of men’s traditional dress in Oman.", options: ["Kumma", "Kimono", "Sari", "Chut Thai"], correctAnswer: "Kumma")
     ],
 
-    // QATAR 🇶🇦
     "Qatar": [
         QuizQuestion(question: "What is Qatar’s capital?", options: ["Doha", "Manama", "Kuwait City", "Abu Dhabi"], correctAnswer: "Doha"),
         QuizQuestion(question: "Which region is Qatar in?", options: ["Western Asia", "Southern Asia", "Eastern Asia", "South-eastern Asia"], correctAnswer: "Western Asia"),
@@ -129,7 +116,6 @@ let questionBank: [String: [QuizQuestion]] = [
         QuizQuestion(question: "Name one traditional garment mentioned in Qatar’s profile.", options: ["Abaya", "Kimono", "Sari", "Chut Thai"], correctAnswer: "Abaya")
     ],
 
-    // BAHRAIN 🇧🇭
     "Bahrain": [
         QuizQuestion(question: "What is Bahrain’s capital?", options: ["Manama", "Doha", "Muscat", "Bangkok"], correctAnswer: "Manama"),
         QuizQuestion(question: "Which region is Bahrain in?", options: ["Western Asia", "Eastern Asia", "Southern Asia", "South-eastern Asia"], correctAnswer: "Western Asia"),
