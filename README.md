@@ -41,13 +41,7 @@ Asia Quest is an interactive cultural exploration app that helps travelers disco
 ### Home – Explore Asia Map
 <p align="center">
   <img src="https://github.com/user-attachments/assets/447ae558-04b8-44e3-9bda-771c075a9f1c" width="250" alt="Home Map" />
-</p>
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/dc9c9df6-50d0-4e1e-9b4e-b7d872e70718"
-    width="250"
-    alt="Country Preview Sheet"
-  />
+  <img src="https://github.com/user-attachments/assets/dc9c9df6-50d0-4e1e-9b4e-b7d872e70718" width="250" alt="Country Preview Sheet" />
 </p>
 
 
