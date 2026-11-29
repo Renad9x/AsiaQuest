@@ -3,23 +3,17 @@
 //  Asia
 //
 //  Created by Renad on 09/06/1448 AH.
-//
+//  Quest Completed (Stamps earned)
 
 
 import SwiftUI
 
 struct QuestCompletedView: View {
 
-    // MARK: - Country
     let country: Country
-
-    // MARK: - Points
     let points: Int
-
-    // MARK: - Stamp
     let stampName: String
 
-    // MARK: - Actions
     let onClaimStamp: () -> Void
     let onClose: () -> Void
 
@@ -34,7 +28,6 @@ struct QuestCompletedView: View {
 
                 Spacer()
 
-                // Country Stamp
                 Image(stampName == "stamp_bahrin" ? "stamp_bahrain" : stampName)
                     .resizable()
                     .scaledToFit()
@@ -62,7 +55,6 @@ struct QuestCompletedView: View {
                     )
                     .padding(.top, 35)
 
-                // Completion Title
                 Text("Quest Completed!")
                     .font(.title)
                     .fontWeight(.bold)
@@ -75,7 +67,6 @@ struct QuestCompletedView: View {
                     .tracking(2)
                     .foregroundStyle(.secondary)
 
-                // Rewards Card
                 HStack(spacing: 16) {
 
                     Image(systemName: "star.circle.fill")
@@ -116,7 +107,6 @@ struct QuestCompletedView: View {
 
                 Spacer()
 
-                // Claim Stamp Button
                 Button {
                     onClaimStamp()
                 } label: {
@@ -139,7 +129,6 @@ struct QuestCompletedView: View {
             }
             .padding(.top, 25)
 
-            // Close Button
             Button {
                 onClose()
             } label: {
