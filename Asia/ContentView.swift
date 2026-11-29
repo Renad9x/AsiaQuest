@@ -10,27 +10,21 @@ import SwiftUI
 
 struct ContentView: View {
 
-    // MARK: - Selected Tab
-
     @State private var selectedTab = 0
     @State private var selectedQuestCountry: Country?
 
-    // MARK: - Quest Progress
 
     @State private var autoResumeSelectedQuest = false
     @StateObject private var progressStore = QuestProgressStore()
 
-    // MARK: - Account Status
 
     @AppStorage("hasCreatedAccount")
     private var hasCreatedAccount = false
 
-    // MARK: - Total Points
 
     @AppStorage("totalPoints")
     private var totalPoints = 0
 
-    // MARK: - Body
 
     var body: some View {
 
@@ -38,11 +32,9 @@ struct ContentView: View {
 
             if hasCreatedAccount {
 
-                // MARK: - Main App
 
                 TabView(selection: $selectedTab) {
 
-                    // MARK: - Home
 
                     HomeView(
                         onStartQuest: { country in
@@ -56,7 +48,6 @@ struct ContentView: View {
                     }
                     .tag(0)
 
-                    // MARK: - Quest
 
                     Group {
 
@@ -102,7 +93,6 @@ struct ContentView: View {
                     }
                     .tag(1)
 
-                    // MARK: - Profile & Favorites
 
                     NavigationStack {
 
@@ -123,7 +113,6 @@ struct ContentView: View {
 
             } else {
 
-                // MARK: - Onboarding Flow
 
                 NavigationStack {
                     WelcomeView()
